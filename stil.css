@@ -79,6 +79,9 @@ section {
     list-style: none;
     padding: 0;
     margin: 1rem 0 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1rem;
 }
 
 .kart {
@@ -86,6 +89,9 @@ section {
     border: 1px solid var(--kenarlik);
     border-radius: 8px;
     padding: 1rem 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
 }
 
 #basvuru {
