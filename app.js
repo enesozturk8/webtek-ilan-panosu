@@ -7,6 +7,28 @@ const $ = (secici) => document.querySelector(secici);
 const ALAN_ADI = { "on-yuz": "Ön yüz", "arka-uc": "Arka uç", veri: "Veri", sistem: "Sistem" };
 
 let ilanlar = [];
+const LISTE_ANAHTARI = "basvuracaklarim";
+
+function listeyiOku() {
+    try {
+        const ham = localStorage.getItem(LISTE_ANAHTARI);
+        const veri = ham ? JSON.parse(ham) : [];
+        return Array.isArray(veri) ? veri.map(Number) : [];
+    } catch (hata) {
+        console.warn("basvuracaklarim okunamadı:", hata);
+        return [];
+    }
+}
+
+let basvuracaklarim = listeyiOku();
+
+function listeyiKaydet() {
+    localStorage.setItem(LISTE_ANAHTARI, JSON.stringify(basvuracaklarim));
+}
+
+function sayaciGuncelle() {
+    $("#liste-sayisi").textContent = `Başvuracaklarım: ${basvuracaklarim.length}`;
+}
 
 // Dört durum tek yerden yönetilir: yukleniyor, bos, hata, veri.
 function durum(tur, mesaj) {
@@ -33,7 +55,15 @@ function kart(ilan) {
   const aciklama = document.createElement("p");
   aciklama.textContent = ilan.aciklama;
 
-  li.append(baslik, firma, bilgi, aciklama);
+    const secili = basvuracaklarim.includes(ilan.id);
+    const dugme = document.createElement("button");
+    dugme.type = "button";
+    dugme.className = "basvur";
+    dugme.textContent = secili ? "Listemden çıkar" : "Listeme ekle";
+    dugme.setAttribute("aria-pressed", String(secili));
+
+    li.append(baslik, firma, bilgi, aciklama, dugme);
+
   return li;
 }
 
@@ -82,5 +112,25 @@ async function baslat() {
 baslat();
 $("#alan").addEventListener("change", suz);
 $("#arama").addEventListener("input", suz);
+sayaciGuncelle();
+
+$("#ilanlar").addEventListener("click", (olay) => {
+    const dugme = olay.target.closest("button.basvur");
+    if (!dugme) return;
+
+    const id = Number(dugme.closest("li.kart").dataset.id);
+    const sira = basvuracaklarim.indexOf(id);
+
+    if (sira === -1) {
+        basvuracaklarim.push(id);
+    } else {
+        basvuracaklarim.splice(sira, 1);
+    }
+
+    listeyiKaydet();
+    sayaciGuncelle();
+    suz();
+});
+
 
 
