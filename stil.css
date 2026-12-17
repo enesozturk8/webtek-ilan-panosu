@@ -171,3 +171,24 @@ footer {
     font-size: 0.9rem;
     text-align: center;
 }
+.kontroller {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-block: 1rem 0.5rem;
+}
+
+    .kontroller > div {
+        flex: 1 1 220px;
+        display: grid;
+        gap: 0.35rem;
+    }
+
+input[type="search"] {
+    width: 100%;
+    padding: 0.55rem 0.75rem;
+    border: 1px solid var(--kenarlik);
+    border-radius: 6px;
+    font: inherit;
+    background-color: #fff;
+}
